@@ -6,7 +6,21 @@ import router from "./router";
 import { createI18n } from "vue-i18n";
 
 const i18n = createI18n({
-  // something vue-i18n options here ...
+  legacy: false, // 使用 Composition API 模式
+  locale: "en", // 主要語言
+  fallbackLocale: "ja", // 回退(次要)語言
+  messages: {
+    en: {
+      message: {
+        hello: "hello world",
+      },
+    },
+    ja: {
+      message: {
+        hello: "こんにちは、世界",
+      },
+    },
+  },
 });
 const app = createApp(App);
 
