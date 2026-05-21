@@ -34,22 +34,31 @@ const datetimeFormats = {
 const numberFormats = {
   'en': {
     currency: {
-      style: 'currency', currency: 'USD'
+      style: 'currency', currency: 'USD', notation: 'standard'
+    },
+    decimal: {
+      style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2
+    },
+    percent: {
+      style: 'percent', useGrouping: false
     }
   },
   'ja': {
     currency: {
-      style: 'currency', currency: 'JPY'
+      style: 'currency', currency: 'JPY', useGrouping: true, currencyDisplay: 'symbol'
+    },
+    decimal: {
+      style: 'decimal', minimumSignificantDigits: 3, maximumSignificantDigits: 5
+    },
+    percent: {
+      style: 'percent', useGrouping: false
     }
   },
-  'zh-TW': {
-    currency: {
-      style: 'currency', currency: 'TWD'
-    }
-  }
 } as const;
 
 const { t, d, n } = useI18n({
+  // useScope 找全域的翻譯（跳過 找區域 → 沒有 → 再去找全域 ）
+  // useScope: 'global', 
   locale: 'en',
   // Message Translation
   // messages: {
@@ -132,7 +141,15 @@ const msg = computed(() => t('msg'));
       <h2>Number Formatting</h2>
       <p>{{ t('money', { locale: 'en' }) }}: {{ n(1000, 'currency') }}</p>
       <p>{{ t('money', { locale: 'ja' }) }}: {{ n(1000, 'currency', 'ja') }}</p>
-      <p>{{ t('money', { locale: 'zh-TW' }) }}: {{ n(1000, 'currency', 'zh-TW') }}</p>
+      <p>{{ n(0.99123, 'percent') }}</p>
+      <p>{{ n(0.99123, { key: 'decimal', locale: 'en', minimumFractionDigits: 2 }) }}</p>
+      <p>{{ n(12.11612345, 'decimal') }}</p>
+      <p>{{ n(12145281111, 'decimal', 'ja') }}</p>
+      <p>Custom Formatting</p>
+      <i18n-n tag="p" :value="100"></i18n-n>
+      <!-- 預設 locale -->
+      <i18n-n tag="p" :value="100" format="currency"></i18n-n>
+      <i18n-n tag="p" :value="100" format="currency" locale="ja"></i18n-n>
     </section>
   </main>
 </template>

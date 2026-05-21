@@ -1,15 +1,31 @@
-<template>
-  <div class="about">
-    <h1>This is an about page</h1>
-  </div>
-</template>
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+import en from '@/assets/locales/en.json';
 
-<style>
-@media (min-width: 1024px) {
-  .about {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-  }
+const messages = { en };
+
+const { t, availableLocales, locale } = useI18n({
+  locale: 'en',
+  messages,
+  useScope: 'local',
+  inheritLocale: false,
+});
+
+availableLocales.forEach(loc => {
+  console.log(`${loc} locale messages`, messages[loc]);
+});
+</script>
+
+<i18n locale="ja">
+{
+  "hello": "こんにちは！"
 }
-</style>
+</i18n>
+<template>
+  <select v-model="locale">
+    <option value="en">en</option>
+    <option value="ja">ja</option>
+  </select>
+
+  <div>{{ t('hello') }}</div>
+</template>
