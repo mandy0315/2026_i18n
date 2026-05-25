@@ -2,6 +2,26 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+const messages = {
+  en: {
+    msg: 'hello',
+    named: '{msg} world!',
+    list: '{0} world!',
+    literal: "{'hello'} world!",
+    the_world: 'the world',
+    dio: 'DIO:',
+    linked: '@:dio @:the_world !!!!'
+  },
+  ja: {
+    msg: 'こんにちは',
+    named: '{msg} 世界！',
+    list: '{0} 世界！',
+    literal: "{'こんにちは'} 世界！",
+    the_world: 'ザ・ワールド！',
+    dio: 'ディオ:',
+    linked: '@:dio @:the_world ！！！！'
+  }
+} as const;
 const datetimeFormats = {
   'en': {
     short: {
@@ -31,6 +51,7 @@ const datetimeFormats = {
     }
   }
 } as const;
+
 const numberFormats = {
   'en': {
     currency: {
@@ -57,30 +78,12 @@ const numberFormats = {
 } as const;
 
 const { t, d, n } = useI18n({
+  useScope: 'local',
   // useScope 找全域的翻譯（跳過 找區域 → 沒有 → 再去找全域 ）
   // useScope: 'global', 
   locale: 'en',
   // Message Translation
-  // messages: {
-  //   en: {
-  //     msg: 'hello',
-  //     named: '{msg} world!',
-  //     list: '{0} world!',
-  //     literal: "{'hello'} world!",
-  //     the_world: 'the world',
-  //     dio: 'DIO:',
-  //     linked: '@:dio @:the_world !!!!'
-  //   },
-  //   ja: {
-  //     msg: 'こんにちは',
-  //     named: '{msg} 世界！',
-  //     list: '{0} 世界！',
-  //     literal: "{'こんにちは'} 世界！",
-  //     the_world: 'ザ・ワールド！',
-  //     dio: 'ディオ:',
-  //     linked: '@:dio @:the_world ！！！！'
-  //   }
-  // }
+  messages,
   // Pluralization
   // messages: {
   //   en: {
@@ -89,29 +92,36 @@ const { t, d, n } = useI18n({
   //     banana: 'no bananas | {n} banana | {n} bananas'
   //   }
   // }
-  // Datetime Formatting
-  messages: {
-    'en': {
-      datetime: 'Datetime',
-      money: "{locale}-Money",
-    }
-  },
   datetimeFormats,
   numberFormats
 });
 const msg = computed(() => t('msg'));
 </script>
 
+
+
+<i18n locale="ja">
+{
+  "msg": "こんにちは",
+  "named": "{msg} 世界！",
+  "list": "{0} 世界！",
+  "literal": "{'こんにちは'} 世界！",
+  "the_world": "ザ・ワールド！",
+  "dio": "ディオ:",
+  "linked": "@:dio @:the_world ！！！！",
+}
+</i18n>
+
 <template>
   <main>
     <h1>main:{{ t('message.hello') }}</h1>
-    <!-- <section>
+    <section>
       <h2>Message Translation</h2>
       <p>{{ t('named', { msg }) }}</p>
       <p>{{ t('list', [msg]) }}</p>
       <p>{{ t('literal') }}</p>
       <p>{{ t('linked') }}</p>
-    </section> -->
+    </section>
     <!-- <section>
       <h2>Pluralization</h2>
       <h3>Car:</h3>
@@ -127,29 +137,26 @@ const msg = computed(() => t('msg'));
       <p>{{ t('banana', 1) }}</p>
       <p>{{ t('banana', { n: 'too many' }, 100) }}</p>
     </section> -->
-    <!-- <section>
+    <section>
       <h2>Datetime Formatting</h2>
-      <p>{{ t('datetime') }}: {{ d(new Date(), 'short') }}</p>
-      <p>{{ t('datetime') }}: {{ d(new Date(), 'long') }}</p>
+      <p>{{ d(new Date(), 'short') }}</p>
+      <p>{{ d(new Date(), 'long') }}</p>
       <h3>Custom Formatting</h3>
       <i18n-d tag="p" :value="new Date()"></i18n-d>
       <i18n-d tag="p" :value="new Date()" format="short"></i18n-d>
       <i18n-d tag="p" :value="new Date()" format="long" locale="ja"></i18n-d>
       <i18n-d tag="p" :value="new Date()" format="long" locale="zh-TW"></i18n-d>
-    </section> -->
+    </section>
     <section>
       <h2>Number Formatting</h2>
-      <p>{{ t('money', { locale: 'en' }) }}: {{ n(1000, 'currency') }}</p>
-      <p>{{ t('money', { locale: 'ja' }) }}: {{ n(1000, 'currency', 'ja') }}</p>
+      <p>{{ n(1000, 'currency') }}</p>
+      <p>{{ n(1000, 'currency', 'ja') }}</p>
       <p>{{ n(0.99123, 'percent') }}</p>
       <p>{{ n(0.99123, { key: 'decimal', locale: 'en', minimumFractionDigits: 2 }) }}</p>
       <p>{{ n(12.11612345, 'decimal') }}</p>
       <p>{{ n(12145281111, 'decimal', 'ja') }}</p>
       <p>Custom Formatting</p>
       <i18n-n tag="p" :value="100"></i18n-n>
-      <!-- 預設 locale -->
-      <i18n-n tag="p" :value="100" format="currency"></i18n-n>
-      <i18n-n tag="p" :value="100" format="currency" locale="ja"></i18n-n>
     </section>
   </main>
 </template>
