@@ -1,15 +1,20 @@
-import "./assets/main.css";
+import '@/styles/main.css'
 
-import { createApp } from "vue";
-import App from "./App.vue";
-import router from "./router";
-import { createI18n } from "vue-i18n";
+import { createApp } from 'vue'
+import { createI18n } from 'vue-i18n'
+import App from './App.vue'
+import router from './router'
+import { messages as zhTW } from '@/locales/zh-TW'
+import { messages as en } from '@/locales/en'
+import { messages as ja } from '@/locales/ja'
 
 const i18n = createI18n({
-  // something vue-i18n options here ...
-});
-const app = createApp(App);
+  legacy: false,
+  locale: 'zh-TW',
+  messages: { 'zh-TW': zhTW, en, ja },
+})
 
-app.use(router);
-app.use(i18n);
-app.mount("#app");
+const app = createApp(App)
+app.use(router)
+app.use(i18n)
+app.mount('#app')
