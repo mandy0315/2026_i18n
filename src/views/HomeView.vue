@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import type { MessageSchema } from '../locales/schema'
 
-const { t } = useI18n()
+const { t } = useI18n<{ message: MessageSchema }>({
+  useScope: 'global'
+})
 </script>
 
 <template>
-  <main
-    class="min-h-[calc(100vh-3.5rem)] bg-gradient-to-br from-indigo-50 to-blue-100 flex items-center justify-center px-6">
+  <main class="min-h-[calc(100vh-3.5rem)] from-indigo-50 to-blue-100 flex items-center justify-center px-6">
     <div class="text-center max-w-xl">
       <h1 class="text-4xl font-bold text-gray-900 mb-4">{{ t('home.title') }}</h1>
       <p class="text-lg text-gray-600 mb-2">{{ t('home.subtitle') }}</p>
