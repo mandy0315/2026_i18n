@@ -28,6 +28,11 @@
       "teamworkText": "ともに成長し、一丸となって前進します。"
     }
   },
+  "validation": {
+    "required": "この項目は必須です",
+    "minSize": "{min}文字以上入力してください",
+    "emailFormat": "メールアドレスの形式が正しくありません"
+  },
   "contact": {
     "title": "お問い合わせ",
     "subtitle": "ご質問やアイデアがあれば、ぜひお聞かせください！",

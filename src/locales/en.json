@@ -28,6 +28,11 @@
       "teamworkText": "Growing together, moving forward as one."
     }
   },
+  "validation": {
+    "required": "This field is required",
+    "minSize": "Please enter at least {min} characters",
+    "emailFormat": "Invalid email format"
+  },
   "contact": {
     "title": "Contact Us",
     "subtitle": "Have a question or idea? We'd love to hear from you!",

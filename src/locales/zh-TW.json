@@ -28,6 +28,11 @@
       "teamworkText": "共同成長，攜手前進。"
     }
   },
+  "validation": {
+    "required": "此欄位為必填",
+    "minSize": "請輸入 {min} 個字元以上",
+    "emailFormat": "電子郵件格式不正確"
+  },
   "contact": {
     "title": "聯絡我們",
     "subtitle": "有任何問題或想法，歡迎告訴我們！",
